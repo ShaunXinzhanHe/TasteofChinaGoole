@@ -60,6 +60,18 @@
         <section id="menu-section" style="display:none;">
             <h2>All Dishes Do Not Include Any Rice Or Chips</h2>
             <p>🌶 - Hot & Spicy Dish</p>
+            <div class="menu-search">
+                <label class="visually-hidden" for="menu-search-input">Search the menu</label>
+                <div class="menu-search-field">
+                    <svg class="menu-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    <input id="menu-search-input" type="search" placeholder="Search dishes, ingredients or codes..." autocomplete="off">
+                    <button id="menu-search-clear" type="button" aria-label="Clear menu search" hidden>&times;</button>
+                </div>
+                <p id="menu-search-status" aria-live="polite">Search by dish, ingredient or menu code</p>
+            </div>
             <div id="menu-access">
                 <h3>Quick access</h3>
                 <div class="menu-access-buttons">
@@ -452,6 +464,10 @@
                     <h3>Fortune Cookies</h3>
                     <p>Which fortune will you get?</p>
                     <p>3 for £1 or 1 for 50p</p>
+                </div>
+                <div class="notice">
+                    <h3>Christmas Opening Hours</h3>
+                    <p>Stay tuned for our festive opening and closing times! We'll share an update here soon. Wishing you a season full of joy and delicious moments.</p>
                 </div>
             </div>
         </section>

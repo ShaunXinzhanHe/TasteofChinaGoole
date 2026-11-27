@@ -40,6 +40,70 @@ document.addEventListener("DOMContentLoaded", function () {
     // Show home section by default
     showSection(homeSection);
 
+    const menuSearchInput = document.getElementById("menu-search-input");
+    const menuSearchClear = document.getElementById("menu-search-clear");
+    const menuSearchStatus = document.getElementById("menu-search-status");
+    const menuAccess = document.getElementById("menu-access");
+    const menuLists = Array.from(menuSection.querySelectorAll("ul"));
+    const menuHeadings = Array.from(menuSection.querySelectorAll("h2, h3"));
+
+    function updateMenuSearch() {
+        const query = menuSearchInput.value.trim().toLocaleLowerCase();
+        let visibleDishCount = 0;
+
+        menuLists.forEach(function (list) {
+            const dishes = Array.from(list.querySelectorAll("li"));
+            let visibleInList = 0;
+
+            dishes.forEach(function (dish) {
+                const matches = dish.textContent.toLocaleLowerCase().includes(query);
+                dish.hidden = !matches;
+                if (matches) {
+                    visibleInList += 1;
+                }
+            });
+
+            list.hidden = visibleInList === 0;
+            visibleDishCount += visibleInList;
+        });
+
+        menuHeadings.forEach(function (heading) {
+            if (heading === menuHeadings[0]) {
+                heading.hidden = false;
+                return;
+            }
+
+            const level = Number(heading.tagName.slice(1));
+            let sibling = heading.nextElementSibling;
+            let hasVisibleDishes = false;
+
+            while (sibling && !(sibling.matches("h2, h3") && Number(sibling.tagName.slice(1)) <= level)) {
+                if (sibling.matches("ul") && !sibling.hidden) {
+                    hasVisibleDishes = true;
+                    break;
+                }
+                sibling = sibling.nextElementSibling;
+            }
+
+            heading.hidden = !hasVisibleDishes;
+        });
+
+        menuAccess.hidden = query.length > 0;
+        menuSearchClear.hidden = query.length === 0;
+        menuSearchStatus.textContent = query.length === 0
+            ? "Search by dish, ingredient or menu code"
+            : visibleDishCount === 0
+                ? "No dishes found. Try another search."
+                : `${visibleDishCount} ${visibleDishCount === 1 ? "dish" : "dishes"} found`;
+    }
+
+    menuSearchInput.addEventListener("input", updateMenuSearch);
+    menuSearchClear.addEventListener("click", function () {
+        menuSearchInput.value = "";
+        updateMenuSearch();
+        menuSearchInput.focus();
+    });
+
     // Contact form validation and submission
     const contactForm = contactSection.querySelector("form");
     const contactStatus = contactSection.querySelector("#contact-status");
