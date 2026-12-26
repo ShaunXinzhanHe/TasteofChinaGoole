@@ -1,9 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const today = new Date();
-    if (today.getMonth() === 11 && today.getDate() <= 26) {
-        document.body.classList.add("christmas-season");
-    }
-
     const homeLink = document.getElementById("home-link");
     const menuLink = document.getElementById("menu-link");
     const noticeLink = document.getElementById("notice-link");
